@@ -53,7 +53,7 @@ static int visit(const char *path, const struct stat *st, int type, struct FTW *
 
     if (count == cap) {
         cap = cap ? cap * 2 : 64;
-        struct entry *p = realloc(files, cap * sizeof *files);
+        struct entry *p = (struct entry *)realloc(files, cap * sizeof *files);
         if (!p) { perror("realloc"); exit(3); }
         files = p;
     }
@@ -69,7 +69,7 @@ static int visit(const char *path, const struct stat *st, int type, struct FTW *
 
 static int cmp(const void *a, const void *b)
 {
-    const struct entry *x = a, *y = b;
+    const struct entry *x = (const struct entry *)a, *y = (const struct entry *)b;
     int r = strcmp(x->hash, y->hash);
     return r ? r : strcmp(x->path, y->path);
 }
