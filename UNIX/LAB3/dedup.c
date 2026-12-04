@@ -129,7 +129,7 @@ int main(int argc, char *argv[])
                 struct stat ds;
                 if (stat(files[k].path, &ds) == 0 &&
                     ds.st_dev == ks.st_dev && ds.st_ino == ks.st_ino)
-                    continue;                       /* уже ссылка на тот же файл */
+                    continue;                      
                 if (replace_with_link(keep, files[k].path) == 0) {
                     printf("  ссылка:   %s\n", files[k].path);
                     linked++;
